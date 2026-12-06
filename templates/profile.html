@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My profile</h2><p class="mu">Companies see this when you apply.</p>
+<form method="post" class="card">
+  <label>Full name</label><input name="full_name" value="{{ p.full_name if p }}" required>
+  <label>College and course</label><input name="college" value="{{ p.college if p }}">
+  <label>Skills (comma separated)</label><input name="skills" value="{{ p.skills if p }}" placeholder="python, flask, sql">
+  <label>About you</label><textarea name="bio">{{ p.bio if p }}</textarea>
+  <button>Save profile</button>
+</form>
+{% endblock %}

@@ -4,10 +4,10 @@
 {% for a in apps %}
 <div class="card">
   <b>{{ a.internship.title }}</b> at {{ a.internship.company.name }}
-  <span class="tag {{ a.status }}">{{ a.status }}</span>
+  <span class="tag {{ a.status }}">{{ a.status }}</span> <span class="mu">Match {{ a.score }}%</span>
   {% if a.status == 'rejected' %}
     <div class="flash error"><b>Why you were not selected:</b> {{ a.reason }}<br>
-    Tip: improve the project (add documentation, a demo, more depth) and apply to similar roles.</div>
+    Tip: add the missing skills to your project description or build one that uses them, then apply to similar roles.</div>
   {% elif a.status == 'selected' %}
     <div class="flash ok">🎉 You are selected! {{ a.reason }}</div>
   {% elif a.status == 'shortlisted' %}

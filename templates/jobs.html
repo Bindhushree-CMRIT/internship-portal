@@ -1,23 +1,34 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>Free internships</h2>
-{% for j in jobs %}
+<form method="get" class="filters">
+  <input name="q" value="{{ q }}" placeholder="Search title, skill or keyword">
+  <select name="domain"><option value="">All domains</option>
+    {% for d in DOMAINS %}<option {{ 'selected' if d == domain }}>{{ d }}</option>{% endfor %}</select>
+  <button>Search</button>
+</form>
+{% for r in rows %}{% set j = r.job %}
 <div class="card">
+  {% if j.company.logo %}<img class="clogo" src="{{ url_for('files', name=j.company.logo) }}">{% endif %}
   <b>{{ j.title }}</b> at {{ j.company.name }}
   <span class="tag">{{ j.domain }}</span> <span class="tag verified">Free</span>
-  <p class="mu">{{ j.duration }}</p><p>{{ j.description }}</p>
-  {% set a = applied.get(j.id) %}
-  {% set match = projects | selectattr('domain', 'equalto', j.domain) | list %}
-  {% if a %}
-    <span class="tag {{ a.status }}">{{ a.status }}</span>
-  {% elif match %}
+  <p class="mu" style="margin:6px 0">{{ j.duration }}</p>
+  <p>{{ j.description }}</p>
+  <p>{% for s in (j.skills or '').split(',') if s.strip() %}<span class="tag">{{ s.strip() }}</span> {% endfor %}</p>
+  {% if r.applied %}
+    <span class="tag {{ r.applied.status }}">{{ r.applied.status }}</span> Match {{ r.applied.score }}%
+  {% elif r.best %}
+    <b>Your best match: {{ r.best[0] }}%</b>
+    <div class="bar"><i style="width:{{ r.best[0] }}%"></i></div>
     <form method="post" action="{{ url_for('apply', job_id=j.id) }}">
-      <select name="project_id">{% for p in match %}<option value="{{ p.id }}">{{ p.title }}</option>{% endfor %}</select>
+      <select name="project_id" style="max-width:280px">
+        {% for p in r.matches %}<option value="{{ p.id }}" {{ 'selected' if p.id == r.best[2].id }}>{{ p.title }}</option>{% endfor %}
+      </select>
       <button>Apply</button>
     </form>
   {% else %}
     <div class="flash warn">Upload a project in "{{ j.domain }}" to apply.</div>
   {% endif %}
 </div>
-{% else %}<p class="mu">No internships posted yet.</p>{% endfor %}
+{% else %}<p class="mu">No internships found.</p>{% endfor %}
 {% endblock %}

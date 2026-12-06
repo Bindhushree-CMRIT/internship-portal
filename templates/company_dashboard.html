@@ -1,18 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>{{ c.name }} <span class="tag {{ c.status }}">{{ c.status }}</span></h2>
+<h2>{% if c.logo %}<img class="clogo" src="{{ url_for('files', name=c.logo) }}">{% endif %}{{ c.name }} <span class="tag {{ c.status }}">{{ c.status.replace('_', ' ') }}</span></h2>
 {% if c.status == 'verified' %}
-  <p>Your company is verified. Use the menu to post internships and review applicants.</p>
+  <div class="stats">
+    <div class="stat"><b>{{ c.jobs|length }}</b>Internships</div>
+    <div class="stat"><b>{{ total }}</b>Applicants</div>
+    <div class="stat"><b>{{ selected }}</b>Selected</div>
+  </div>
   <h3>Your internships</h3>
   {% for j in c.jobs %}
-    <div class="card"><b>{{ j.title }}</b> <span class="tag">{{ j.domain }}</span><br>{{ j.duration }}</div>
+    <div class="card"><b>{{ j.title }}</b> <span class="tag">{{ j.domain }}</span><br>
+    <span class="mu">{{ j.duration }} · {{ counts[j.id] }} applicant(s)</span></div>
   {% else %}<p class="mu">None posted yet.</p>{% endfor %}
 {% else %}
   <div class="card">
-    <h3>Verification checks</h3>
+    <h3 style="margin-top:0">Verification checks</h3>
     {% for label, ok in run_checks(c) %}<div>{{ '✅' if ok else '❌' }} {{ label }}</div>{% endfor %}
-    {% if c.status == 'rejected' %}<div class="flash error">Rejected: {{ c.reason }}</div>
-    {% else %}<div class="flash warn">Waiting for admin review.</div>{% endif %}
+    {% if c.status == 'rejected' %}
+      <div class="flash error">Rejected: {{ c.reason }}</div>
+    {% elif c.status == 'more_info' %}
+      <div class="flash warn"><b>The admin needs more information:</b> {{ c.reason }}</div>
+      <form method="post" action="{{ url_for('company_resubmit') }}" enctype="multipart/form-data">
+        <label>Upload the extra document</label>
+        <input type="file" name="extra_doc" accept=".png,.jpg,.jpeg,.pdf" required>
+        <button>Send to admin</button>
+      </form>
+    {% else %}
+      <div class="flash warn">Waiting for admin review.</div>
+    {% endif %}
   </div>
 {% endif %}
 {% endblock %}

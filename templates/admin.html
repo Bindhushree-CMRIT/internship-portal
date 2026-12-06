@@ -1,22 +1,40 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Company verification</h2>
+<h2>Admin dashboard</h2>
+<div class="stats">
+  <div class="stat"><b>{{ stats.companies }}</b>Companies</div>
+  <div class="stat"><b>{{ stats.verified }}</b>Verified</div>
+  <div class="stat"><b>{{ stats.pending }}</b>Pending</div>
+  <div class="stat"><b>{{ stats.students }}</b>Students</div>
+  <div class="stat"><b>{{ stats.internships }}</b>Internships</div>
+  <div class="stat"><b>{{ stats.applications }}</b>Applications</div>
+  <div class="stat"><b>{{ stats.selected }}</b>Selected</div>
+</div>
+<h3>Company verification</h3>
 {% for c in companies %}
 <div class="card">
-  <b>{{ c.name }}</b> <span class="tag {{ c.status }}">{{ c.status }}</span>
+  {% if c.logo %}<img class="clogo" src="{{ url_for('files', name=c.logo) }}">{% endif %}
+  <b>{{ c.name }}</b> <span class="tag {{ c.status }}">{{ c.status.replace('_', ' ') }}</span>
   <p class="mu">{{ c.user.email }} · {{ c.website }}<br>CIN {{ c.cin }} · GST {{ c.gst }}<br>
   Signatory: {{ c.sign_name }} ({{ c.sign_role }})</p>
   <p>Documents:
     {% if c.reg_doc %}<a href="{{ url_for('files', name=c.reg_doc) }}" target="_blank">Registration certificate</a>{% endif %}
-    {% if c.sign_doc %} · <a href="{{ url_for('files', name=c.sign_doc) }}" target="_blank">Signatory proof</a>{% endif %}</p>
+    {% if c.sign_doc %} · <a href="{{ url_for('files', name=c.sign_doc) }}" target="_blank">Signatory proof</a>{% endif %}
+    {% if c.extra_doc %} · <a href="{{ url_for('files', name=c.extra_doc) }}" target="_blank">Extra document</a>{% endif %}</p>
   {% set checks = run_checks(c) %}
   <b>Automatic checks: {{ checks | selectattr(1) | list | length }}/{{ checks | length }}</b>
   {% for label, ok in checks %}<div>{{ '✅' if ok else '❌' }} {{ label }}</div>{% endfor %}
   <form method="post">
-    <input name="reason" placeholder="Reason (required to reject)">
+    <input name="reason" placeholder="Reason / what you need (required to reject or request)">
     <button formaction="{{ url_for('admin_action', cid=c.id, action='approve') }}" class="good">Approve</button>
+    <button formaction="{{ url_for('admin_action', cid=c.id, action='request') }}" class="sec">Request more documents</button>
     <button formaction="{{ url_for('admin_action', cid=c.id, action='reject') }}" class="bad">Reject</button>
   </form>
 </div>
 {% else %}<p class="mu">No companies registered yet.</p>{% endfor %}
+<h3>Audit log</h3>
+<div class="card">
+{% for l in log %}<div class="log"><b>{{ l.created.strftime('%d %b %H:%M') }}</b> · {{ l.admin_email }} {{ l.action }} <b>{{ l.company_name }}</b>{% if l.reason %} — {{ l.reason }}{% endif %}</div>
+{% else %}<p class="mu">No actions yet.</p>{% endfor %}
+</div>
 {% endblock %}

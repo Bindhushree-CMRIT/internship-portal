@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Applicants</h2>
-{% for a in apps %}
+<h2>Applicants <span class="mu" style="font-size:16px">(best match first)</span></h2>
+{% for a in apps %}{% set pr = a.student.profile %}
 <div class="card">
-  <b>{{ a.student.email }}</b> applied for <b>{{ a.internship.title }}</b>
+  <b>{{ pr.full_name if pr and pr.full_name else a.student.email }}</b> applied for <b>{{ a.internship.title }}</b>
   <span class="tag {{ a.status }}">{{ a.status }}</span>
+  <p class="mu" style="margin:4px 0">{% if pr %}{{ pr.college }} · Skills: {{ pr.skills }}{% else %}{{ a.student.email }}{% endif %}</p>
+  <b>Match: {{ a.score }}%</b><div class="bar"><i style="width:{{ a.score }}%"></i></div>
   <p><b>Project:</b> {{ a.project.title }} <span class="tag">{{ a.project.domain }}</span><br>
   {{ a.project.description }}<br>
   {% if a.project.link %}<a href="{{ a.project.link }}" target="_blank" rel="noopener">Project link</a> {% endif %}

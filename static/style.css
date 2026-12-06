@@ -45,3 +45,14 @@ textarea{min-height:100px}
 form button+button{margin-left:6px}
 footer{text-align:center;color:var(--mu);font-size:14px;padding:30px 16px 40px}
 @media(max-width:640px){.hero h1{font-size:34px}nav{padding:10px 16px}}
+.stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:16px;text-align:center;box-shadow:var(--sh);color:var(--mu);font-size:14px}
+.stat b{display:block;font-size:30px;color:var(--p1)}
+.clogo{width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--bd);vertical-align:middle;margin-right:10px;background:#fff}
+.bar{height:8px;border-radius:99px;background:#e4e7f2;overflow:hidden;margin:4px 0 8px;max-width:260px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p1),var(--p2))}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.filters input{flex:2;min-width:180px}.filters select{flex:1;min-width:160px;width:auto}.filters button{margin:0}
+.dot{background:var(--er);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:4px}
+.log{font-size:14px;color:var(--mu);padding:7px 0;border-bottom:1px solid var(--bd)}
+.tag.more_info{background:var(--wrb);color:var(--wr)}

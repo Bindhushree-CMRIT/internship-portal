@@ -19,9 +19,11 @@
       <a href="{{ url_for('student_dashboard') }}">My projects</a>
       <a href="{{ url_for('jobs') }}">Internships</a>
       <a href="{{ url_for('my_applications') }}">My applications</a>
+      <a href="{{ url_for('profile') }}">Profile</a>
     {% else %}
       <a href="{{ url_for('admin') }}">Verification</a>
     {% endif %}
+    <a href="{{ url_for('notifications') }}">🔔{% if unread %}<span class="dot">{{ unread }}</span>{% endif %}</a>
     <a class="cta" href="{{ url_for('logout') }}">Logout</a>
   {% else %}
     <a href="{{ url_for('login') }}">Login</a>

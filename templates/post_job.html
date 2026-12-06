@@ -4,6 +4,8 @@
 <form method="post" class="card">
   <label>Role title</label><input name="title" required>
   <label>Domain</label>
+    <label>Required skills (comma separated, e.g. python, flask, sql)</label>
+  <input name="skills" placeholder="python, flask, sql" required>
   <select name="domain">{% for d in DOMAINS %}<option>{{ d }}</option>{% endfor %}</select>
   <label>Duration (example: 3 months)</label><input name="duration" required>
   <label>Description and skills expected</label><textarea name="description" required></textarea>
