@@ -1,11 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Create account</h2>
-<form method="post" class="card narrow">
-  <label>Email</label><input type="email" name="email" required>
-  <label>Password (min 6 characters)</label><input type="password" name="password" required>
-  <label>I am a</label>
-  <select name="role"><option value="student">Student</option><option value="company">Company</option></select>
-  <button>Register</button>
-</form>
+<div class="auth"><div class="card">
+  <h2>Create your account</h2><p class="mu">Join as a student or a company</p>
+  <form method="post">
+    <label>Email</label><input type="email" name="email" placeholder="you@example.com" required>
+    <label>Password (min 6 characters)</label><input type="password" name="password" required>
+    <label>I am a</label>
+    <select name="role"><option value="student">Student</option><option value="company">Company</option></select>
+    <button>Register</button>
+  </form>
+  <p class="mu" style="margin-top:16px">Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div></div>
 {% endblock %}

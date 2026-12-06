@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Login</h2>
-<form method="post" class="card narrow">
-  <label>Email</label><input type="email" name="email" required>
-  <label>Password</label><input type="password" name="password" required>
-  <button>Login</button>
-</form>
+<div class="auth"><div class="card">
+  <h2>Welcome back</h2><p class="mu">Log in to your InternBridge account</p>
+  <form method="post">
+    <label>Email</label><input type="email" name="email" placeholder="you@example.com" required>
+    <label>Password</label><input type="password" name="password" placeholder="Your password" required>
+    <button>Login</button>
+  </form>
+  <p class="mu" style="margin-top:16px">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</div></div>
 {% endblock %}
