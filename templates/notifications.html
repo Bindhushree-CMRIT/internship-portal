@@ -2,6 +2,5 @@
 {% block content %}
 <h2>Notifications</h2>
 {% for msg, when, read in items %}
-<div class="card" style="{{ '' if read else 'border-left:4px solid #4f46e5' }}">{{ msg }}<br><span class="mu">{{ when.strftime('%d %b %Y, %H:%M') }} UTC</span></div>
-{% else %}<p class="mu">Nothing yet.</p>{% endfor %}
+<div class="card {{ '' if read else 'unread' }}">{{ msg }}<br><span class="mu">{{ when.strftime('%d %b %Y, %H:%M') }} UTC</span></div>
 {% endblock %}

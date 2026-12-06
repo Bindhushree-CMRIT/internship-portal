@@ -19,7 +19,7 @@
     <span class="tag {{ r.applied.status }}">{{ r.applied.status }}</span> Match {{ r.applied.score }}%
   {% elif r.best %}
     <b>Your best match: {{ r.best[0] }}%</b>
-    <div class="bar"><i style="width:{{ r.best[0] }}%"></i></div>
+        <progress value="{{ r.best[0] }}" max="100"></progress>
     <form method="post" action="{{ url_for('apply', job_id=j.id) }}">
       <select name="project_id" style="max-width:280px">
         {% for p in r.matches %}<option value="{{ p.id }}" {{ 'selected' if p.id == r.best[2].id }}>{{ p.title }}</option>{% endfor %}

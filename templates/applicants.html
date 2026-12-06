@@ -6,7 +6,7 @@
   <b>{{ pr.full_name if pr and pr.full_name else a.student.email }}</b> applied for <b>{{ a.internship.title }}</b>
   <span class="tag {{ a.status }}">{{ a.status }}</span>
   <p class="mu" style="margin:4px 0">{% if pr %}{{ pr.college }} · Skills: {{ pr.skills }}{% else %}{{ a.student.email }}{% endif %}</p>
-  <b>Match: {{ a.score }}%</b><div class="bar"><i style="width:{{ a.score }}%"></i></div>
+    <b>Match: {{ a.score }}%</b><progress value="{{ a.score }}" max="100"></progress>
   <p><b>Project:</b> {{ a.project.title }} <span class="tag">{{ a.project.domain }}</span><br>
   {{ a.project.description }}<br>
   {% if a.project.link %}<a href="{{ a.project.link }}" target="_blank" rel="noopener">Project link</a> {% endif %}
